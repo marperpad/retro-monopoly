@@ -1,0 +1,19 @@
+{
+  "chance": [
+    {"text": "El banco te paga un dividendo de 50.", "action": "money", "value": 50},
+    {"text": "Ganas un concurso de crucigramas. Cobras 100.", "action": "money", "value": 100},
+    {"text": "Vence una inversión. Cobras 150.", "action": "money", "value": 150},
+    {"text": "Multa por exceso de velocidad. Paga 15.", "action": "money", "value": -15},
+    {"text": "Gastos de reparación. Paga 50.", "action": "money", "value": -50},
+    {"text": "Cuota anual del gimnasio. Paga 100.", "action": "money", "value": -100},
+    {"text": "Avanza hasta la Salida.", "action": "move_to", "value": 0},
+    {"text": "Avanza hasta la Avenida del Granate.", "action": "move_to", "value": 24},
+    {"text": "Avanza hasta Gran Vía.", "action": "move_to", "value": 39},
+    {"text": "Avanza hasta la Plaza del Pino.", "action": "move_to", "value": 11},
+    {"text": "Avanza hasta la Estación Norte.", "action": "move_to", "value": 5},
+    {"text": "Retrocede 3 casillas.", "action": "move_back", "value": 3},
+    {"text": "Ve directamente a la cárcel.", "action": "go_to_jail", "value": 0},
+    {"text": "Es tu cumpleaños. Cada jugador te paga 10.", "action": "collect_each", "value": 10},
+    {"text": "Invitas a cenar al equipo. Pagas 25 a cada jugador.", "action": "pay_each", "value": 25}
+  ]
+}

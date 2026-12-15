@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retro Monopoly · Sala {{ room_code }}</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body data-page="game" data-room-code="{{ room_code }}">
+  <div id="conn-status" class="conn-status" data-status="connecting" role="status">Conectando…</div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Conectando -->
+  <section data-screen="loading" class="container" hidden>
+    <header class="hero">
+      <h1 class="title">Retro Monopoly</h1>
+      <p class="subtitle">Conectando con la sala…</p>
+    </header>
+  </section>
+
+  <!-- Nombre -->
+  <section data-screen="name" class="container" hidden>
+    <header class="hero">
+      <h1 class="title">Retro Monopoly</h1>
+      <p class="subtitle">Sala <strong id="name-room-code"></strong></p>
+    </header>
+    <form id="name-form" class="card" novalidate>
+      <div class="field">
+        <label for="name-input">Tu nombre</label>
+        <input id="name-input" type="text" maxlength="20" autocomplete="nickname" required>
+      </div>
+      <p id="name-error" class="error" role="alert" aria-live="assertive"></p>
+      <button class="btn primary block" type="submit">Entrar a la sala</button>
+    </form>
+  </section>
+
+  <!-- Lobby -->
+  <section data-screen="lobby" class="container" hidden>
+    <header class="hero">
+      <h1 class="title">Retro Monopoly</h1>
+      <p class="subtitle">Comparte el código o el enlace con tu equipo</p>
+    </header>
+    <div class="card">
+      <div id="lobby-code" class="room-code" aria-label="Código de sala"></div>
+      <div class="actions">
+        <button id="copy-link-btn" class="btn" type="button">Copiar enlace</button>
+      </div>
+      <h2>Jugadores</h2>
+      <ul id="lobby-players" class="player-list"></ul>
+      <p id="lobby-hint" class="muted"></p>
+      <button id="start-btn" class="btn primary block" type="button" hidden>Empezar partida</button>
+    </div>
+  </section>
+
+  <!-- Partida -->
+  <section data-screen="game" hidden>
+    <div class="game-layout">
+      <div class="board-wrap">
+        <div id="board" class="board" aria-label="Tablero"></div>
+      </div>
+
+      <aside class="side">
+        <div class="game-room-info muted">Sala <strong id="game-room-code"></strong></div>
+        <div id="turn-banner" class="turn-banner" aria-live="polite"></div>
+        <div id="pending-panel" class="panel" hidden></div>
+        <div class="panel">
+          <h2>Acciones</h2>
+          <div id="actions"></div>
+        </div>
+        <div class="panel">
+          <h2>Jugadores</h2>
+          <div id="players-panel" class="players"></div>
+        </div>
+        <div class="panel">
+          <h2>Registro</h2>
+          <ul id="log" class="log" aria-live="polite"></ul>
+        </div>
+        <button id="end-game-btn" class="btn danger" type="button" hidden>Terminar partida</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Final -->
+  <section data-screen="end" class="container wide" hidden>
+    <header class="hero">
+      <h1 class="title">Fin de la partida</h1>
+      <p id="winner-text" class="subtitle"></p>
+    </header>
+    <div class="stack">
+      <div class="card">
+        <h2>Clasificación</h2>
+        <ol id="ranking" class="ranking"></ol>
+      </div>
+      <div class="card">
+        <h2>Resumen de la retrospectiva</h2>
+        <div id="retro-summary"></div>
+        <div class="actions">
+          <button id="download-btn" class="btn secondary" type="button" hidden>Descargar resumen (.md)</button>
+          <a class="btn" href="/">Volver al inicio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

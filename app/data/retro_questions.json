@@ -1,0 +1,21 @@
+[
+  {"id": 1,  "category": "Lo que salió bien", "text": "¿Qué fue lo mejor que pasó en el último sprint?"},
+  {"id": 2,  "category": "Lo que salió bien", "text": "¿De qué logro del equipo te sientes más orgulloso?"},
+  {"id": 3,  "category": "Lo que salió bien", "text": "¿Qué práctica del equipo te gustaría seguir haciendo igual?"},
+  {"id": 4,  "category": "Lo que salió bien", "text": "¿A quién del equipo quieres agradecer y por qué?"},
+
+  {"id": 5,  "category": "Lo que podemos mejorar", "text": "¿Qué te frenó o te frustró en el último sprint?"},
+  {"id": 6,  "category": "Lo que podemos mejorar", "text": "¿Qué proceso del equipo cambiarías o eliminarías?"},
+  {"id": 7,  "category": "Lo que podemos mejorar", "text": "¿Qué información te faltó para hacer mejor tu trabajo?"},
+  {"id": 8,  "category": "Lo que podemos mejorar", "text": "¿Qué reunión te parece que no aporta valor y cómo la mejorarías?"},
+
+  {"id": 9,  "category": "Ideas y acciones", "text": "¿Qué acción concreta podemos probar en el próximo sprint?"},
+  {"id": 10, "category": "Ideas y acciones", "text": "Si pudieras cambiar una cosa del equipo mañana, ¿cuál sería?"},
+  {"id": 11, "category": "Ideas y acciones", "text": "¿Qué herramienta o práctica nueva te gustaría que probáramos?"},
+  {"id": 12, "category": "Ideas y acciones", "text": "¿Qué te gustaría aprender con la ayuda del equipo?"},
+
+  {"id": 13, "category": "Equipo y colaboración", "text": "¿Cómo describirías el ambiente del equipo en una palabra?"},
+  {"id": 14, "category": "Equipo y colaboración", "text": "¿Cómo podemos comunicarnos mejor entre nosotros?"},
+  {"id": 15, "category": "Equipo y colaboración", "text": "¿Qué necesitas de tus compañeros para trabajar mejor?"},
+  {"id": 16, "category": "Equipo y colaboración", "text": "¿Qué momento del sprint te hizo sentir más parte del equipo?"}
+]

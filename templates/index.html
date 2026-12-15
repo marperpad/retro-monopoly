@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retro Monopoly</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body data-page="home">
+  <main class="container">
+    <header class="hero">
+      <h1 class="title">Retro Monopoly</h1>
+      <p class="subtitle">Juega con tu equipo y haz la retrospectiva mientras avanzáis por el tablero.</p>
+    </header>
+
+    <div class="stack">
+      <section class="card">
+        <h2>Nueva partida</h2>
+        <p class="muted">Crea una sala y comparte el enlace con tu equipo.</p>
+        <button id="create-btn" class="btn primary block" type="button">Crear sala</button>
+      </section>
+
+      <section class="card">
+        <h2>Unirse a una sala</h2>
+        <form id="join-form" novalidate>
+          <div class="field">
+            <label for="join-code">Código de sala</label>
+            <input id="join-code" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="ABCDE">
+          </div>
+          <button class="btn secondary block" type="submit">Unirse</button>
+        </form>
+      </section>
+
+      <p id="home-error" class="error" role="alert" aria-live="assertive"></p>
+    </div>
+  </main>
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
