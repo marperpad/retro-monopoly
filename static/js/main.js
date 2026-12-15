@@ -137,6 +137,7 @@ async function initGame() {
 
   function handleStatus(status, code) {
     ui.setConnectionStatus(status);
+    if (status === 'connecting' || status === 'reconnecting') ui.resetMoneyTracking();
     if (status !== 'closed') return;
     const reasons = {
       4404: 'La sala ya no existe. Volviendo al inicio…',
@@ -150,6 +151,7 @@ async function initGame() {
 
   function render(state) {
     const meId = socket.playerId;
+    ui.trackMoney(state);
     if (state.phase === 'lobby') {
       ui.showScreen('lobby');
       ui.renderLobby(state, meId, lobbyHandlers);

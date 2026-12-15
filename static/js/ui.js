@@ -108,6 +108,58 @@ export function renderLobby(state, meId, { roomCode, onStart, onCopy }) {
   setText('lobby-hint', `${hint} (${state.players.length}/${state.max_players})`);
 }
 
+// ----------------------------------------------------- cambios de dinero
+
+const DELTA_MS = 3500;
+const lastMoney = new Map(); // id de jugador -> dinero en el estado anterior
+const deltas = new Map(); // id de jugador -> { amount, at }
+
+function pruneDeltas() {
+  const now = performance.now();
+  for (const [id, delta] of deltas) {
+    if (now - delta.at >= DELTA_MS) deltas.delete(id);
+  }
+  document.querySelectorAll('.delta').forEach((node) => {
+    if (!deltas.has(node.dataset.player)) node.remove();
+  });
+}
+
+/** Compara el dinero de cada jugador con el estado anterior. Llamar con cada estado recibido. */
+export function trackMoney(state) {
+  const now = performance.now();
+  for (const player of state.players) {
+    const before = lastMoney.get(player.id);
+    if (before !== undefined && before !== player.money) {
+      deltas.set(player.id, { amount: player.money - before, at: now });
+      setTimeout(pruneDeltas, DELTA_MS + 100);
+    }
+    lastMoney.set(player.id, player.money);
+  }
+}
+
+/** Al reconectar se descarta el historial para no mostrar cambios ocurridos mientras se estaba fuera. */
+export function resetMoneyTracking() {
+  lastMoney.clear();
+  deltas.clear();
+}
+
+function moneyDelta(playerId) {
+  const delta = deltas.get(playerId);
+  if (!delta) return null;
+  const elapsed = Math.round(performance.now() - delta.at);
+  const gain = delta.amount > 0;
+  return el(
+    'span',
+    {
+      class: `delta ${gain ? 'gain' : 'loss'}`,
+      'data-player': playerId,
+      // Como la lista se redibuja con cada estado, la animación continúa donde iba.
+      style: { 'animation-delay': `-${elapsed}ms` },
+    },
+    `${gain ? '+' : '-'}$${Math.abs(delta.amount)}`,
+  );
+}
+
 // ------------------------------------------------------------------- partida
 
 let lastPendingKey = '';
@@ -149,7 +201,8 @@ function renderActions(state, current, myTurn, handlers) {
   const allowed = new Set(state.allowed_actions);
   const buttons = [];
   if (allowed.has('roll')) {
-    buttons.push(el('button', { class: 'btn primary', type: 'button', onclick: handlers.roll }, '🎲 Tirar dados'));
+    const label = state.extra_roll ? '🎲 Tirar de nuevo' : '🎲 Tirar dados';
+    buttons.push(el('button', { class: 'btn primary', type: 'button', onclick: handlers.roll }, label));
   }
   if (allowed.has('pay_jail')) {
     buttons.push(el('button', { class: 'btn', type: 'button', onclick: handlers.payJail }, 'Pagar fianza'));
@@ -159,6 +212,11 @@ function renderActions(state, current, myTurn, handlers) {
   }
 
   const hints = [];
+  if (state.extra_roll) {
+    hints.push(
+      el('p', { class: 'double-hint' }, '¡Sacaste dobles! Tira otra vez antes de terminar el turno.'),
+    );
+  }
   if (buttons.length === 0) {
     hints.push(el('p', { class: 'muted' }, 'Resuelve la acción pendiente para continuar.'));
   }
@@ -172,7 +230,7 @@ function renderPending(state, current, myTurn, squares, handlers) {
   const panel = $('pending-panel');
   const pending = state.pending;
   const key = pending
-    ? `${pending.type}:${pending.square}:${pending.question?.id ?? ''}:${myTurn}`
+    ? `${pending.type}:${pending.square}:${pending.question?.id ?? ''}:${myTurn}:${state.extra_roll}`
     : '';
   if (key === lastPendingKey) return;
   lastPendingKey = key;
@@ -281,7 +339,7 @@ function renderPlayers(state, meId, squares) {
           { class: 'player-head' },
           el('span', { class: 'dot', style: { '--color': player.color } }),
           el('strong', { class: 'player-name' }, player.name),
-          el('span', { class: 'money' }, `$${player.money}`),
+          el('span', { class: 'money-box' }, moneyDelta(player.id), el('span', { class: 'money' }, `$${player.money}`)),
         ),
         el('div', { class: 'badges' }, playerBadges(player, meId)),
         el('div', { class: 'chips' }, player.properties.map((i) => propertyChip(squares[i]))),

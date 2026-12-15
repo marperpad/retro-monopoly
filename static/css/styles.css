@@ -547,6 +547,15 @@ textarea {
   border-bottom: 2px solid var(--ink);
 }
 
+.double-hint {
+  margin-top: 8px;
+  padding: 6px 10px;
+  font-weight: 700;
+  background: #fff3b0;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}
+
 .question {
   font-size: 1.1rem;
   font-weight: 700;
@@ -589,9 +598,50 @@ textarea {
   gap: 8px;
 }
 
-.money {
+.money-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-left: auto;
+}
+
+.money {
   font-weight: 800;
+}
+
+.delta {
+  padding: 0 6px;
+  font-weight: 800;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  animation: delta-fade 3.5s ease-out forwards;
+}
+
+.delta.gain {
+  color: #14532d;
+  background: #bbf7d0;
+}
+
+.delta.loss {
+  color: #7f1d1d;
+  background: #fecaca;
+}
+
+@keyframes delta-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+  }
+  8% {
+    opacity: 1;
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 .badges:empty,

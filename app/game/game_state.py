@@ -483,6 +483,7 @@ class GameState:
             "current_player_id": current.id if current else None,
             "owners": {str(index): pid for index, pid in self.owners.items()},
             "last_roll": self.last_roll.to_dict() if self.last_roll else None,
+            "extra_roll": self._extra_roll,
             "pending": self.pending,
             "allowed_actions": self.allowed_actions(),
             "turn_number": self.turn_number,
